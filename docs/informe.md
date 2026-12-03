@@ -137,3 +137,13 @@ classDiagram
     InformeHalley7 "1" *-- "1..*" EventoForense : contiene
     EventoForense "1" *-- "1" NivelCerteza : clasifica certeza     
     ```                                                   
+## 2. Capa de Ingesta Pura (Haskell — Capacidad C1) y Motor Lógico (Prolog — Capacidad C2)
+
+### 2.1 Normalización Funcional y Preservación de Anomalías (Haskell)
+- **Modelado de dominio:** El módulo Tipos.hs define tipos algebraicos cerrados para actores (JS01..IV07), módulos (GEN, COM, LAB, ALM, MED, HAB, EXT) y puertas (P1..P8), impidiendo estados inválidos en tiempo de compilación.
+- **Detección automática de inconsistencias:** Parsers.hs y Main.hs procesan los 8 archivos base (personal.csv, estacion.csv, 	arjetas.csv, presencia.csv, 	emperatura.csv, adio.txt, energia.json y itacora.txt), consolidando **56 eventos válidos** ordenados cronológicamente y aislando **8 anomalías/contradicciones** (registros corruptos en tarjetas, timestamps fuera de la ventana del incidente y presencias simultáneas imposibles de un mismo actor en distintos módulos).
+- **Doble salida determinista:** Al ejecutarse, Main.hs produce simultáneamente prolog-motor/hechos_ingesta.pl y database/03_carga_ingesta.sql.
+
+### 2.2 Inferencia Lógica, Cortes de Energía y Honestidad Epistémica (Prolog)
+- **Navegación sin ciclos:** El predicado ecorrido_viable(Origen, Destino, MaxMin, Ruta, TiempoTotal) mantiene una lista de módulos ya visitados para evitar bucles en la topología de la estación y calcula el tiempo mínimo de desplazamiento validando el estado de cada puerta (cerrada, bierta o desbloqueada_por_apagon).
+- **Análisis del incidente Halley-7:** El motor demuestra la caída térmica en el almacén (ALM) a las 2041-06-14T02:00:00Z (-6.3 °C), deduce las puertas afectadas tras el corte eléctrico registrado en energia.json y clasifica cada hipótesis mediante estado_presencia/5 (confirmado, inferido o desconocido), integrándose en tiempo real con el servidor Java (puerto 9002) mediante comandos ANOMALIAS, TERMICA, RUTA y PRESENCIA.
