@@ -36,7 +36,7 @@ El sistema implementa una arquitectura desacoplada por capas y paradigmas de pro
                                                            |  - Tipos Algebraicos    |
                                                            |  - Informe Final (C6)   |
                                                            +-------------------------+
-
+```
 
 
    ### 1.2 Diagrama de Clases y Estructuras de Dominio (UML)
