@@ -1,6 +1,3 @@
-(* ============================================================================
-   MODULO OCAML: SIMULADOR EN VIVO (C3) Y GENERADOR DE INFORME FORENSE (C6)
-   ============================================================================ *)
 
 type nivel_certeza =
   | HechoDirecto of string
