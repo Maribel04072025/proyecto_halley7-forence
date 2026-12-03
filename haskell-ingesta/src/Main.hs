@@ -27,7 +27,6 @@ anomaliaAHechoProlog :: RegistroAnomalia -> String
 anomaliaAHechoProlog a =
   "anomalia_ingesta('" ++ escapeProlog (fuenteOrigen a) ++ "', " ++ toPrologAtom (show (tipoAnomalia a)) ++ ", '" ++ escapeProlog (explicacion a) ++ "')."
 
--- Generacion de SQL compatible con database/schema_evidencia1.sql
 eventoASql :: EventoUnificado -> String
 eventoASql e =
   let fte  = "'" ++ escapeProlog (fuente e) ++ "'"
@@ -76,7 +75,7 @@ main = do
         , ":- discontiguous evidencia/7."
         , ""
         ] ++ map eventoAHechoProlog ordenados
-          ++ ["", "% RASTRO DE ANOMALIAS Y CONTRADICCIONES"]
+          ++ [""]
           ++ map anomaliaAHechoProlog todasAnomalias
 
       salidaSql = unlines $

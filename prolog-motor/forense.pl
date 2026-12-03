@@ -1,9 +1,5 @@
-﻿% ==============================================================================
-% MOTOR DE DEDUCCION FORENSE HALLEY-7 (Capacidad C2)
-% ==============================================================================
-:- consult('hechos_ingesta.pl').
+﻿:- consult('hechos_ingesta.pl').
 
-% --- 1. DATOS DE REFERENCIA DE LA ESTACION ---
 persona(js01, 'Tomas Okafor', jefe_estacion, 'JS-01').
 persona(dv02, 'Daniel Vidal', medico, 'DV-02').
 persona(mr03, 'Marta Ruiz', ingeniera_electrica, 'MR-03').
@@ -27,7 +23,6 @@ puerta(p6, rad, com, no).
 puerta(p7, gen, alm, si).
 puerta(p8, alm, ext, si).
 
-% --- 2. CONECTIVIDAD Y TIEMPOS (Sin ciclos infinitos) ---
 conectado(M1, M2, Puerta) :- puerta(Puerta, M1, M2, _).
 conectado(M1, M2, Puerta) :- puerta(Puerta, M2, M1, _).
 
@@ -46,7 +41,6 @@ recorrido_viable(Origen, Destino, MaxMinutos, Ruta, TiempoNecesario) :-
     ruta_posible(Origen, Destino, Ruta, TiempoNecesario),
     TiempoNecesario =< MaxMinutos.
 
-% --- 3. ESTADO DE ENERGIA Y REGLAS DE ACCESO ---
 durante_apagon(TS) :-
     TS @>= '2041-06-14T01:40:00Z',
     TS @=< '2041-06-14T02:15:00Z'.
@@ -68,7 +62,6 @@ puede_cruzar(Persona, Puerta, TS, tarjeta_autorizada,
     autorizacion(Persona, Puerta),
     \+ durante_apagon(TS).
 
-% --- 4. HONESTIDAD EPISTEMICA: VERDADERO vs POSIBLE vs FALSO ---
 estado_presencia(Persona, Modulo, TS, confirmado, [tarjeta_confirmada(Puerta, TS)]) :-
     evidencia(TS, tarjetas, acceso_puerta, Persona, Modulo, Puerta, 'OK').
 
@@ -84,7 +77,6 @@ estado_presencia(Persona, Modulo, TS, no_se_puede_saber_pero_posible, Evidencias
         puertas_internas_libres('energia.json corte 01:40-02:15')
     ].
 
-% --- 5. DEDUCCION DEL MISTERIO DE HALLEY-7 ---
 anomalia_termica_almacen(TS, TempActual, Evidencias) :-
     evidencia(TS, temperatura, temperatura, ninguno, alm, ninguna, TempStr),
     atom_number(TempStr, TempActual),

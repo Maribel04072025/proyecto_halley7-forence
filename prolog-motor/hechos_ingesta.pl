@@ -58,7 +58,6 @@ evidencia('2041-06-14T02:40:05Z', tarjetas, acceso_puerta, dv02, gen, p4, 'DENEG
 evidencia('2041-06-14T02:41:20Z', tarjetas, acceso_puerta, dv02, lab_a, p3, 'OK').
 evidencia('2041-06-14T03:00:00Z', bitacora, bitacora, js01, alm, p8, 'IRENE_DESAPARECIDA_P8_CERRADA_ALM_HELADO').
 
-% RASTRO DE ANOMALIAS Y CONTRADICCIONES
 anomalia_ingesta('tarjetas.csv', formatoreparado, 'Caracteres cirilicos en resultado normalizados a OK').
 anomalia_ingesta('tarjetas.csv', duplicado, 'Registro exactamente duplicado descartado').
 anomalia_ingesta('tarjetas.csv', corrupto, 'Numero de columnas incompleto').

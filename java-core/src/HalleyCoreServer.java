@@ -1,4 +1,4 @@
-import java.io.*;
+﻿import java.io.*;
 import java.net.*;
 import java.time.Instant;
 import java.util.List;
@@ -22,10 +22,8 @@ public class HalleyCoreServer {
             }
         });
 
-        // Servidor de Telemetria en Vivo (Puerto 9001 - C3)
         poolHilos.submit(() -> iniciarServidorPuerto(9001, "TELEMETRIA-VIVO", HalleyCoreServer::manejarSensor));
 
-        // Servidor de Investigadores Concurrentes y Motor Logico (Puerto 9002 - C2 + C4 + C5)
         iniciarServidorPuerto(9002, "INVESTIGADORES-CLI", HalleyCoreServer::manejarInvestigador);
     }
 
@@ -80,7 +78,6 @@ public class HalleyCoreServer {
         }
     }
 
-    // Puente de comunicacion automatico hacia SWI-Prolog (Capacidad C2)
     private static String consultarProlog(String goalProlog) {
         StringBuilder salida = new StringBuilder();
         try {
@@ -154,7 +151,7 @@ public class HalleyCoreServer {
                 } else if (cTrim.toUpperCase().startsWith("PRESENCIA ")) {
                     String[] p = cTrim.split(" ");
                     if (p.length == 4) {
-                        String goal = String.format("forall(estado_presencia(%s, %s, '%s', Est, Ev), format('Estado: ~w | Sostén: ~w~n', [Est, Ev]))", p[1].toLowerCase(), p[2].toLowerCase(), p[3]);
+                        String goal = String.format("forall(estado_presencia(%s, %s, '%s', Est, Ev), format('Estado: ~w | SostÃ©n: ~w~n', [Est, Ev]))", p[1].toLowerCase(), p[2].toLowerCase(), p[3]);
                         out.println("--- DEDUCCION PROLOG: PRESENCIA Y HONESTIDAD EPISTEMICA ---");
                         out.println(consultarProlog(goal));
                     } else {
