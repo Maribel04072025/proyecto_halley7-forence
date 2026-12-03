@@ -135,4 +135,5 @@ classDiagram
     DatabaseManager ..> AuditoriaConsulta : registra snapshots
     CorreccionEvidencia "0..*" --> "1" EvidenciaEvento : corrige (FK)
     InformeHalley7 "1" *-- "1..*" EventoForense : contiene
-    EventoForense "1" *-- "1" NivelCerteza : clasifica certeza                                                        
+    EventoForense "1" *-- "1" NivelCerteza : clasifica certeza     
+    ```                                                   
