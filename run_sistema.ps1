@@ -1,6 +1,4 @@
-Write-Host "==========================================================" -ForegroundColor Yellow
-Write-Host "   SISTEMA FORENSE HALLEY-7 - ARRANQUE INTEGRADO (C1-C6)  " -ForegroundColor Yellow
-Write-Host "==========================================================" -ForegroundColor Yellow
+
 
 Write-Host "`n[1/5] Ejecutando ingesta pura en Haskell (C1)..." -ForegroundColor Cyan
 Push-Location haskell-ingesta\src

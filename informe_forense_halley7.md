@@ -1,26 +1,49 @@
 # INFORME FORENSE OFICIAL: Incidente en Estacion de Investigacion Halley-7
-- **Generado por:** Motor Orquestador OCaml (Persona 2)
-- **Fecha de corte:** 2026-12-02 16:55:00 UTC
+- **Generado por:** Motor Orquestador OCaml + Java Snapshot (Persona 2)
+- **Fecha de corte:** 2026-12-02 (Consulta en tiempo real)
 
 ---
 
-## 1. Linea de Tiempo Reconstruida y Trazabilidad
+## 1. Linea de Tiempo Reconstruida desde PostgreSQL (Snapshot Aislado)
 
-- **02:10:00** | **Actor:** `P3 (Alias: Luka)` | **Zona:** Esclusa Norte
-  - Ingreso registrado mediante tarjeta magnetica `[HECHO VERIFICADO]` (Fuente: tarjetas.csv (Validado por Haskell))
-- **02:14:30** | **Actor:** `DESCONOCIDO` | **Zona:** Almacen Criogenico
-  - Descenso termico anomalo a -24.8 C tras corte electrico `[INFERENCIA LOGICA]` Regla: *apertura_por_fallo_energia* | Evidencia: [energia.json; temperatura.csv; regla_prolog_r4]
-- **02:18:00** | **Actor:** `P8` | **Zona:** Sala de Control
-  - Activacion de palanca de emergencia `[HECHO VERIFICADO]` (Fuente: bitacora_operaciones.log)
-- **02:19:15** | **Actor:** `NO_DETERMINADO` | **Zona:** Sector Externo Sur
-  - Desplazamiento sin cobertura de sensores `[DESCONOCIDO / NO CONCLUYENTE]` Motivo: Sensor S-14 fuera de linea antes del incidente
+- **2026-12-02 22:57:38.901584** | **Actor:** `Actor: P3` | **Zona:** Lugar: Esclusa_Norte
+  - ACCESO_PUERTA [VALIDO] `[DESCONOCIDO / NO CONCLUYENTE]` Motivo: Registro marcado como CORRUPTO en ingesta
+- **2026-12-02 22:57:39.074717** | **Actor:** `Actor: P8` | **Zona:** Lugar: Modulo_Central
+  - LECTURA_TEMP [VALIDO] `[DESCONOCIDO / NO CONCLUYENTE]` Motivo: Registro marcado como CORRUPTO en ingesta
+- **2026-12-02 22:57:39.528683** | **Actor:** `Actor: DESCONOCIDO` | **Zona:** Lugar: Almacen_Criogenico
+  - TEMPERATURA_CRITICA [VALIDO] `[DESCONOCIDO / NO CONCLUYENTE]` Motivo: Registro marcado como CORRUPTO en ingesta
+- **2026-12-02 22:57:40.525364** | **Actor:** `Actor: P1` | **Zona:** Lugar: Sala_Control
+  - PULSO_PALANCA_EMERGENCIA [VALIDO] `[DESCONOCIDO / NO CONCLUYENTE]` Motivo: Registro marcado como CORRUPTO en ingesta
+- **2026-12-02 22:57:41.529188** | **Actor:** `Actor: DESCONOCIDO` | **Zona:** Lugar: Pasillo_Anillo_B
+  - PUERTA_SIN_TARJETA [VALIDO] `[INFERENCIA LOGICA]` Regla: *actividad_sin_identificacion* | Evidencia: [vista_evidencia_actual; #5]
+- **2026-12-02 23:21:30.259388** | **Actor:** `Actor: P3` | **Zona:** Lugar: Esclusa_Norte
+  - ACCESO_PUERTA [VALIDO] `[DESCONOCIDO / NO CONCLUYENTE]` Motivo: Registro marcado como CORRUPTO en ingesta
+- **2026-12-02 23:21:30.820106** | **Actor:** `Actor: P8` | **Zona:** Lugar: Modulo_Central
+  - LECTURA_TEMP [VALIDO] `[DESCONOCIDO / NO CONCLUYENTE]` Motivo: Registro marcado como CORRUPTO en ingesta
+- **2026-12-02 23:21:31.784663** | **Actor:** `Actor: DESCONOCIDO` | **Zona:** Lugar: Almacen_Criogenico
+  - TEMPERATURA_CRITICA [VALIDO] `[DESCONOCIDO / NO CONCLUYENTE]` Motivo: Registro marcado como CORRUPTO en ingesta
+- **2026-12-02 23:21:32.765509** | **Actor:** `Actor: P1` | **Zona:** Lugar: Sala_Control
+  - PULSO_PALANCA_EMERGENCIA [VALIDO] `[DESCONOCIDO / NO CONCLUYENTE]` Motivo: Registro marcado como CORRUPTO en ingesta
+- **2026-12-02 23:21:33.786158** | **Actor:** `Actor: DESCONOCIDO` | **Zona:** Lugar: Pasillo_Anillo_B
+  - PUERTA_SIN_TARJETA [VALIDO] `[INFERENCIA LOGICA]` Regla: *actividad_sin_identificacion* | Evidencia: [vista_evidencia_actual; #10]
+- **2026-12-03 00:39:02.0243** | **Actor:** `Actor: P3` | **Zona:** Lugar: Esclusa_Norte
+  - ACCESO_PUERTA [VALIDO] `[DESCONOCIDO / NO CONCLUYENTE]` Motivo: Registro marcado como CORRUPTO en ingesta
+- **2026-12-03 00:39:02.868175** | **Actor:** `Actor: P8` | **Zona:** Lugar: Modulo_Central
+  - LECTURA_TEMP [VALIDO] `[DESCONOCIDO / NO CONCLUYENTE]` Motivo: Registro marcado como CORRUPTO en ingesta
+- **2026-12-03 00:39:06.926317** | **Actor:** `Actor: DESCONOCIDO` | **Zona:** Lugar: Almacen_Criogenico
+  - TEMPERATURA_CRITICA [VALIDO] `[DESCONOCIDO / NO CONCLUYENTE]` Motivo: Registro marcado como CORRUPTO en ingesta
+- **2026-12-03 00:39:07.330469** | **Actor:** `Actor: P1` | **Zona:** Lugar: Sala_Control
+  - PULSO_PALANCA_EMERGENCIA [VALIDO] `[DESCONOCIDO / NO CONCLUYENTE]` Motivo: Registro marcado como CORRUPTO en ingesta
+- **2026-12-03 00:39:07.943738** | **Actor:** `Actor: DESCONOCIDO` | **Zona:** Lugar: Pasillo_Anillo_B
+  - PUERTA_SIN_TARJETA [VALIDO] `[INFERENCIA LOGICA]` Regla: *actividad_sin_identificacion* | Evidencia: [vista_evidencia_actual; #15]
 
 ## 2. Auditoria de Integridad y Cadena de Custodia
 
-- Se preservaron 3 registros corruptos de tarjetas.csv sin alterar el payload original (Trigger PostgreSQL activo).
-- Las consultas concurrentes de investigadores se ejecutaron bajo aislamiento REPEATABLE READ.
+- Total de eventos consolidados desde vista_evidencia_actual: 15 registros.
+- Trigger PostgreSQL activo: 0 modificaciones destructivas permitidas sobre evidencia_eventos.
+- Consulta auditada automaticamente en la tabla auditoria_consultas bajo aislamiento REPEATABLE READ.
 
 ## 3. Dictamen Forense Preliminar
 
-1. El corte de energia permitio el transito por puertas internas sin dejar registro de tarjeta.
-2. La evidencia original permanece inmutable en PostgreSQL con auditoria de versiones activa.
+1. Los eventos con actor DESCONOCIDO o estado CORRUPTO fueron clasificados automaticamente mediante tipos algebraicos de OCaml.
+2. Toda correccion posterior queda trazada por version en correcciones_evidencia sin alterar la fuente original.
