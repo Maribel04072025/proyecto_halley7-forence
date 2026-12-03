@@ -49,3 +49,4 @@ proyecto-halley7-forense/
 └── docs/
     ├── informe.md               # Arquitectura, diagrama UML y análisis técnico
     └── bitacora.md              # Registro cronológico de decisiones técnicas
+    
