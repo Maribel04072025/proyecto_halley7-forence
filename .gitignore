@@ -1,0 +1,6 @@
+java-core/bin/
+*.class
+*.cmi
+*.cmo
+servicio-orquestador/orquestador_linux
+servicio-orquestador/orquestador.exe
